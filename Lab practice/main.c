@@ -67,15 +67,19 @@ int main(void){
     s3->next = s4;
     s4->next = NULL;
 
+    int i = 1;
+
     for (struct student *cur = head; cur != NULL; cur = cur->next){
         total += cur->grade;
         if(best->grade < cur->grade){
             best->grade = cur->grade;
             best = cur;
         }
-        printf("Number: %d, Name: %s, Grade: %.2f, Birthday: %d-%02d-%02d\n", 
+        printf("Student %d: %d, Name: %s, Grade: %.2f, Birthday: %d-%02d-%02d\n", 
+            i,
             cur->number, cur->name, cur->grade, 
             cur->birthday->year, cur->birthday->month, cur->birthday->day);
+            i++;
     }
     printf("Total: %.2f\n", total);
 
